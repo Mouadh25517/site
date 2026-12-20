@@ -113,6 +113,18 @@
     }
     .cta:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 14px 28px rgb(71 118 245 / 28%); }
     .cta:focus-visible { outline: 3px solid #aebfff; outline-offset: 4px; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .65rem 1.5rem;
+      padding: 1.3rem 1rem;
+      border-top: 1px solid #f0f0f2;
+      background: #fff;
+      text-align: center;
+    }
+    footer a { color: #596170; font-size: .88rem; font-weight: 700; text-decoration: none; }
+    footer a:hover, footer a:focus-visible { color: var(--blue-dark); text-decoration: underline; }
     @media (max-width: 560px) {
       main { padding-top: 3.2rem; }
       h1 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
@@ -151,5 +163,11 @@
       <a class="cta" href="https://derila-ergo.com/derila-ergo/product?ang=clickbank&amp;shield=0ccafcurc2w0cn77miy9kc15-d&amp;traffic_source=tiktok">Next</a>
     </section>
   </main>
+  <footer aria-label="Policies and contact">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+    <a href="mailto:simouadh.bj@gmail.com">Contact</a>
+  </footer>
 </body>
 </html>
