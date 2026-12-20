@@ -20,7 +20,6 @@
       -webkit-font-smoothing: antialiased;
       --blue: #4776f5;
       --blue-dark: #315ed8;
-      --muted: #596170;
       --line: #e6e8ed;
     }
     * { box-sizing: border-box; }
@@ -47,17 +46,6 @@
       background: radial-gradient(ellipse at 50% 0%, #edf2fb 0, #f8f9fc 52%, transparent 73%);
     }
     .quiz { width: min(100%, 790px); text-align: center; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      color: #313949;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f05e56; }
     h1 {
       max-width: 760px;
       margin: 1.15rem auto .9rem;
@@ -66,7 +54,6 @@
       letter-spacing: -.055em;
       font-weight: 900;
     }
-    .intro { max-width: 610px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.65; }
     fieldset { min-width: 0; margin: 2rem 0 0; padding: 0; border: 0; }
     legend { margin: 0 auto .9rem; color: #333a47; font-size: .91rem; font-weight: 800; }
     .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; text-align: left; }
@@ -139,9 +126,7 @@
 <body>
   <main id="top">
     <section class="quiz" id="quiz" aria-labelledby="question">
-      <div class="eyebrow">A better night's sleep starts here</div>
       <h1 id="question">What do you need our pillow to help you with?</h1>
-      <p class="intro">Choose what matters most to you and explore the Noz pillow.</p>
       <fieldset>
         <legend>Select all that apply</legend>
         <div class="options">
