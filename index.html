@@ -20,28 +20,13 @@
       -webkit-font-smoothing: antialiased;
       --blue: #4776f5;
       --blue-dark: #315ed8;
-      --ink: #08090d;
       --muted: #596170;
       --line: #e6e8ed;
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; }
-    .site-header {
-      height: 82px;
-      padding: 0 clamp(1.25rem, 6vw, 5.5rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #f0f0f2;
-      background: rgb(255 255 255 / 94%);
-    }
-    .brand { display: inline-flex; align-items: baseline; gap: .28rem; color: var(--ink); text-decoration: none; }
-    .brand-name { font-size: 1.9rem; font-weight: 900; letter-spacing: -.09em; line-height: 1; }
-    .brand-note { font-size: .72rem; font-weight: 800; letter-spacing: -.03em; }
-    .header-link { color: var(--ink); text-decoration: none; font-size: .94rem; font-weight: 800; }
-    .header-link:hover { color: var(--blue-dark); }
     main {
-      min-height: calc(100vh - 82px);
+      min-height: 100vh;
       display: grid;
       place-items: center;
       padding: clamp(3.5rem, 8vh, 6.5rem) 1.25rem 5rem;
@@ -116,7 +101,7 @@
     .option-name { flex: 1; font-size: 1.06rem; font-weight: 800; }
     .check {
       width: 20px; height: 20px; display: grid; place-items: center;
-      border: 1.5px solid #d5d9e1; border-radius: 50%; color: transparent;
+      border: 1.5px solid #d5d9e1; border-radius: 6px; color: transparent;
       font-size: .75rem; font-weight: 900;
     }
     .option input:checked + .option-card .check { border-color: var(--blue); background: var(--blue); color: #fff; }
@@ -125,6 +110,8 @@
       min-height: 68px;
       margin: 1.65rem auto 0;
       padding: 1rem 1.5rem;
+      display: grid;
+      place-items: center;
       border: 0;
       border-radius: 999px;
       background: var(--blue);
@@ -132,17 +119,15 @@
       font: inherit;
       font-size: 1.22rem;
       font-weight: 900;
+      text-decoration: none;
       cursor: pointer;
       box-shadow: 0 10px 24px rgb(71 118 245 / 22%);
       transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
     }
     .cta:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 14px 28px rgb(71 118 245 / 28%); }
     .cta:focus-visible { outline: 3px solid #aebfff; outline-offset: 4px; }
-    .feedback { min-height: 1.5rem; margin: .85rem 0 0; color: #3f4b60; font-size: .94rem; font-weight: 700; }
     @media (max-width: 560px) {
-      .site-header { height: 70px; }
-      .brand-name { font-size: 1.7rem; }
-      main { min-height: calc(100vh - 70px); padding-top: 3.2rem; }
+      main { padding-top: 3.2rem; }
       h1 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
       .options { grid-template-columns: 1fr; gap: .7rem; }
       .option-card { min-height: 72px; }
@@ -152,57 +137,34 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Noz home"><span class="brand-name">noz</span><span class="brand-note">sleep</span></a>
-    <a class="header-link" href="#quiz">Find your fit <span aria-hidden="true">↗</span></a>
-  </header>
   <main id="top">
     <section class="quiz" id="quiz" aria-labelledby="question">
       <div class="eyebrow">A better night's sleep starts here</div>
       <h1 id="question">What do you need our pillow to help you with?</h1>
       <p class="intro">Choose what matters most to you and explore the Noz pillow.</p>
-      <form id="needs-form">
-        <fieldset>
-          <legend>Select one option</legend>
-          <div class="options">
-            <label class="option">
-              <input type="radio" name="need" value="snoring" required>
-              <span class="option-card"><span class="option-icon" aria-hidden="true">Zz</span><span class="option-name">Snoring</span><span class="check" aria-hidden="true">✓</span></span>
-            </label>
-            <label class="option">
-              <input type="radio" name="need" value="back-pain">
-              <span class="option-card"><span class="option-icon" aria-hidden="true">↕</span><span class="option-name">Back pain</span><span class="check" aria-hidden="true">✓</span></span>
-            </label>
-            <label class="option">
-              <input type="radio" name="need" value="neck-pain">
-              <span class="option-card"><span class="option-icon" aria-hidden="true">◉</span><span class="option-name">Neck pain</span><span class="check" aria-hidden="true">✓</span></span>
-            </label>
-            <label class="option">
-              <input type="radio" name="need" value="cpap">
-              <span class="option-card"><span class="option-icon" aria-hidden="true">CP</span><span class="option-name">CPAP</span><span class="check" aria-hidden="true">✓</span></span>
-            </label>
-          </div>
-        </fieldset>
-        <button class="cta" type="submit">Explore Noz</button>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
-      </form>
+      <fieldset>
+        <legend>Select all that apply</legend>
+        <div class="options">
+          <label class="option">
+            <input type="checkbox" name="need" value="snoring">
+            <span class="option-card"><span class="option-icon" aria-hidden="true">Zz</span><span class="option-name">Snoring</span><span class="check" aria-hidden="true">✓</span></span>
+          </label>
+          <label class="option">
+            <input type="checkbox" name="need" value="back-pain">
+            <span class="option-card"><span class="option-icon" aria-hidden="true">↕</span><span class="option-name">Back pain</span><span class="check" aria-hidden="true">✓</span></span>
+          </label>
+          <label class="option">
+            <input type="checkbox" name="need" value="neck-pain">
+            <span class="option-card"><span class="option-icon" aria-hidden="true">◉</span><span class="option-name">Neck pain</span><span class="check" aria-hidden="true">✓</span></span>
+          </label>
+          <label class="option">
+            <input type="checkbox" name="need" value="cpap">
+            <span class="option-card"><span class="option-icon" aria-hidden="true">CP</span><span class="option-name">CPAP</span><span class="check" aria-hidden="true">✓</span></span>
+          </label>
+        </div>
+      </fieldset>
+      <a class="cta" href="https://derila-ergo.com/derila-ergo/product?ang=clickbank&amp;shield=0ccafcurc2w0cn77miy9kc15-d&amp;traffic_source=tiktok">Next</a>
     </section>
   </main>
-  <script>
-    const form = document.querySelector("#needs-form");
-    const feedback = document.querySelector("#feedback");
-
-    form.addEventListener("change", () => {
-      feedback.textContent = "";
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const selected = new FormData(form).get("need");
-      if (!selected) return;
-      const label = form.querySelector(`input[value="${selected}"]`).closest("label").querySelector(".option-name").textContent;
-      feedback.textContent = `You selected ${label}. Your Noz pillow guide is coming soon.`;
-    });
-  </script>
 </body>
 </html>
